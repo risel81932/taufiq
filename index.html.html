@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexyForge — Template Blogger, WordPress & Custom Website Studio</title>
+  <style>
+    :root {
+      /* 1. Latar & Permukaan */
+      --bg-main: #ffffff;
+      --bg-surface: #f8fafc;
+      --bg-panel: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.95);
+
+      /* 2. Teks & Garis Acuan */
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --border-line: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* 3. Aksen Utama (#1e3a8a) & Turunan */
+      --accent-primary: #1e3a8a;
+      --accent-hover: #172554;
+      --accent-ink: #ffffff;
+      --accent-soft: #eff6ff;
+      --accent-subtle: #dbeafe;
+      --accent-ring: rgba(30, 58, 138, 0.35);
+
+      /* 4. Status & Visual SVG */
+      --status-ok-bg: #ecfdf5;
+      --status-ok-line: #a7f3d0;
+      --status-ok-text: #065f46;
+      --status-err-bg: #fef2f2;
+      --status-err-line: #fecaca;
+      --status-err-text: #991b1b;
+
+      --art-bg-1: #dbeafe;
+      --art-bg-2: #e0e7ff;
+      --art-bg-3: #f1f5f9;
+      --art-main: #1e3a8a;
+      --art-secondary: #93c5fd;
+
+      /* Geometri & Transisi */
+      --radius: 16px;
+      --container: 1200px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    .container {
+      width: min(var(--container), 92vw);
+      margin: 0 auto;
+    }
+
+    /* Top Color Switcher Bar */
+    .palette-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-line);
+      padding: 8px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .palette-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 0 1px var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .color-picker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 2px 8px;
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .color-picker-chip input[type="color"] {
+      width: 22px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.14rem;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item,
+    .dir-trigger {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .nav-item:hover,
+    .nav-item.active,
+    .dir-trigger:hover,
+    .dir-trigger[aria-expanded="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-line);
+    }
+
+    .dir-trigger[aria-expanded="true"] {
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      border-color: var(--accent-subtle);
+    }
+
+    /* Directory Mega Search Overlay Dropdown */
+    .dir-container {
+      position: relative;
+      z-index: 200;
+    }
+
+    .dir-overlay {
+      display: none;
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1140px, 94vw);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 28px 60px -20px rgba(15, 23, 42, 0.28);
+      z-index: 300;
+    }
+
+    .dir-overlay.open {
+      display: block;
+      animation: overlayEnter 0.2s var(--ease);
+    }
+
+    @keyframes overlayEnter {
+      from { opacity: 0; transform: translate(-50%, -6px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .dir-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .dir-search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .dir-search-box input:focus {
+      outline: none;
+    }
+
+    .dir-esc-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .dir-esc-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .dir-layout {
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dir-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dir-cat-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .dir-cat-btn:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .dir-cat-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-primary);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .dir-results {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .dir-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.91rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+
+    .dir-row-btn:hover {
+      background: var(--bg-card);
+      color: var(--accent-primary);
+    }
+
+    .dir-row-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dir-row-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .dir-row-count {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-empty {
+      padding: 24px 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.22s var(--ease), background 0.2s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      box-shadow: 0 10px 22px -8px var(--accent-ring);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Views & Animations */
+    .view {
+      display: none;
+      padding: 44px 0 84px;
+    }
+
+    .view.active {
+      display: block;
+      animation: pageFade 0.35s var(--ease);
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typography & Sections */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-surface) 60%, var(--accent-subtle) 100%);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 20px 44px -26px rgba(15, 23, 42, 0.22);
+    }
+
+    .hero-visual svg,
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .hero-badge {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      animation: floatGentle 3.8s ease-in-out infinite;
+    }
+
+    .hero-badge-accent {
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Marquee */
+    .marquee {
+      margin: 28px 0 44px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 28px;
+      animation: tickerRun 24s linear infinite;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-box {
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: var(--bg-surface);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .metric-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .metric-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .metric-txt {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Filters & Cards */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      border-color: var(--accent-primary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -24px rgba(15, 23, 42, 0.24);
+    }
+
+    .card-thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-line);
+      background: var(--bg-surface);
+    }
+
+    .card-thumb svg,
+    .card-thumb img {
+      width: 100%;
+      height: 156px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .card:hover .card-thumb svg,
+    .card:hover .card-thumb img {
+      transform: scale(1.03);
+    }
+
+    .card-summary {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    /* Fields Strip */
+    .fields-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-pill {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Service Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      border-color: var(--accent-primary);
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+
+    .feature-list li {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 1px;
+    }
+
+    .feedback {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--status-ok-bg);
+      border: 1px solid var(--status-ok-line);
+      color: var(--status-ok-text);
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--status-err-bg);
+      border: 1px solid var(--status-err-line);
+      color: var(--status-err-text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-line);
+      background: var(--bg-surface);
+      padding: 56px 0 28px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .footer-brand-desc {
+      margin-top: 10px;
+      max-width: 34ch;
+      color: var(--text-muted);
+    }
+
+    .footer-col-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--accent-primary);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .contact-grid,
+      .footer-top,
+      .dir-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .dir-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+
+      .dir-cat-btn {
+        width: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Color Switcher Bar -->
+  <div class="palette-bar" aria-label="Pengaturan Warna Instan">
+    <div class="container palette-inner">
+      <span><strong>Palette Tokens:</strong> Aksen <code id="active-hex">#1e3a8a</code> · Latar <code>#ffffff</code> · Permukaan <code>#f8fafc</code> · Teks <code>#0f172a</code></span>
+      <div class="palette-controls">
+        <span>Preset:</span>
+        <button type="button" class="swatch-btn" data-accent="#1e3a8a" title="Navy (#1e3a8a)" style="background:#1e3a8a;"></button>
+        <button type="button" class="swatch-btn" data-accent="#0f766e" title="Teal (#0f766e)" style="background:#0f766e;"></button>
+        <button type="button" class="swatch-btn" data-accent="#3730a3" title="Indigo (#3730a3)" style="background:#3730a3;"></button>
+        <button type="button" class="swatch-btn" data-accent="#0f172a" title="Slate (#0f172a)" style="background:#0f172a;"></button>
+        <label class="color-picker-chip" title="Pilih warna aksen kustom">
+          <span>Custom</span>
+          <input type="color" id="custom-accent-picker" value="#1e3a8a" />
+        </label>
+        <button type="button" class="btn btn-secondary" id="reset-accent-btn" style="padding:4px 10px;font-size:0.78rem;">Reset #1e3a8a</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-bar">
+      <button type="button" class="brand" data-route="home">
+        <span>FLEXYFORGE</span>
+        <span class="brand-tag">Blogger • WP • Custom</span>
+      </button>
+
+      <nav class="nav-group" aria-label="Navigasi Utama">
+        <button type="button" class="nav-item active" data-route="home">Home</button>
+
+        <!-- Directory / Mega Search Dropdown -->
+        <div class="dir-container" id="dir-container">
+          <button type="button" class="dir-trigger" id="dir-trigger-btn" aria-expanded="false" aria-controls="dir-overlay">
+            <span>Directory</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <div class="dir-overlay" id="dir-overlay" role="dialog" aria-label="Pencarian Direktori Template & Layanan">
+            <div class="dir-search-box">
+              <span aria-hidden="true">🔍</span>
+              <input type="text" id="dir-search-input" placeholder="Search by Directory (Blogger, WordPress, Custom Web, Landing Page...)" autocomplete="off" />
+              <button type="button" class="dir-esc-btn" id="dir-close-btn">Esc</button>
+            </div>
+
+            <div class="dir-layout">
+              <div class="dir-sidebar" role="tablist" aria-label="Kategori Direktori">
+                <button type="button" class="dir-cat-btn active" role="tab" aria-selected="true" data-dir-cat="Trending">
+                  <span>🔥</span><span>Trending</span>
+                </button>
+                <button type="button" class="dir-cat-btn" role="tab" aria-selected="false" data-dir-cat="By Category">
+                  <span>🗂️</span><span>By Category</span>
+                </button>
+                <button type="button" class="dir-cat-btn" role="tab" aria-selected="false" data-dir-cat="By Technology">
+                  <span>⚙️</span><span>By Technology</span>
+                </button>
+                <button type="button" class="dir-cat-btn" role="tab" aria-selected="false" data-dir-cat="Collections">
+                  <span>✨</span><span>Collections</span>
+                </button>
+                <button type="button" class="dir-cat-btn" role="tab" aria-selected="false" data-dir-cat="Library">
+                  <span>📚</span><span>Library</span>
+                </button>
+              </div>
+
+              <ul class="dir-results" id="dir-results-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="nav-item" data-route="work">Work</button>
+        <button type="button" class="nav-item" data-route="services">Services</button>
+        <button type="button" class="nav-item" data-route="insights">Insights</button>
+        <button type="button" class="nav-item" data-route="about">About</button>
+        <button type="button" class="nav-item" data-route="contact">Contact</button>
+      </nav>
+
+      <button type="button" class="btn btn-primary" data-route="contact">Diskusi Proyek</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <!-- 1. Hero Dua Kolom / Asimetris -->
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Blogger Templates • WordPress • Custom Website</span>
+          <h1>Template Blogger, WordPress &amp; website custom berstandar agensi.</h1>
+          <p class="lead">
+            Solusi tampilan web yang bersih, terstruktur, dan siap konversi—mulai dari template Blogger siap pakai, tema WordPress bisnis, hingga pengembangan website custom sesuai alur merek Anda.
+          </p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" data-route="work" data-filter="Blogger">Jelajahi Template Blogger</button>
+            <button type="button" class="btn btn-secondary" data-route="contact">Pesan Website Custom</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Slot gambar pengganti: ganti <svg> dengan <img src="assets/hero.png" alt="Preview Template & Custom Web"> bila memakai gambar asli -->
+          <svg viewBox="0 0 460 248" role="img" aria-label="Ilustrasi tata letak template Blogger, WordPress, dan panel kustomisasi">
+            <rect width="460" height="248" rx="12" fill="var(--bg-card)" />
+            <rect x="18" y="18" width="280" height="212" rx="10" fill="var(--bg-surface)" stroke="var(--border-line)" />
+            <rect x="34" y="34" width="110" height="10" rx="5" fill="var(--art-main)" />
+            <rect x="34" y="54" width="220" height="16" rx="5" fill="var(--text-primary)" />
+            <rect x="34" y="78" width="185" height="9" rx="4" fill="var(--border-strong)" />
+            <rect x="34" y="102" width="116" height="110" rx="8" fill="var(--accent-soft)" stroke="var(--art-secondary)" />
+            <rect x="160" y="102" width="122" height="110" rx="8" fill="var(--bg-card)" stroke="var(--border-line)" />
+            <rect x="310" y="18" width="132" height="212" rx="10" fill="var(--text-primary)" />
+            <circle cx="376" cy="76" r="28" fill="var(--art-main)" />
+            <rect x="326" y="122" width="100" height="10" rx="5" fill="var(--bg-card)" opacity="0.92" />
+            <rect x="326" y="142" width="82" height="8" rx="4" fill="var(--border-strong)" />
+            <rect x="326" y="176" width="100" height="32" rx="8" fill="var(--art-main)" />
+          </svg>
+          <div class="hero-badge">
+            <span><strong>Blogger XML • WordPress • Custom Code</strong></span>
+            <span class="hero-badge-accent">Ready to Launch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Marquee Berjalan -->
+      <div class="marquee" aria-label="Kata kunci layanan dan platform">
+        <div class="marquee-track">
+          <span class="marquee-item">Template Blogger SEO &amp; Fast</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">WordPress Landing Page &amp; Katalog</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Jasa Pembuatan Website Custom</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Desain Responsif Mobile &amp; Desktop</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Redesign &amp; Optimasi Tata Letak</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Template Blogger SEO &amp; Fast</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">WordPress Landing Page &amp; Katalog</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Jasa Pembuatan Website Custom</span>
+          <span class="marquee-item">•</span>
+          <span class="marquee-item">Desain Responsif Mobile &amp; Desktop</span>
+        </div>
+      </div>
+
+      <!-- 3. Strip Metrik Pencapaian -->
+      <div class="section reveal">
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-num">120+</div>
+            <div class="metric-txt">Template &amp; proyek website selesai</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">3 Solusi</div>
+            <div class="metric-txt">Blogger, WordPress &amp; Website Custom</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">&lt; 24 Jam</div>
+            <div class="metric-txt">Respon diskusi &amp; pemesanan</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">100%</div>
+            <div class="metric-txt">Responsif di perangkat mobile &amp; desktop</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Daftar Proyek / Template dengan Filter Kategori -->
+      <div class="section reveal">
+        <div class="section-head">
+          <div>
+            <h2>Template &amp; Proyek Unggulan</h2>
+            <p class="lead" style="margin-bottom:0;">Saring koleksi template Blogger, WordPress, dan studi kasus website custom.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-route="work" data-filter="All">Semua Katalog →</button>
+        </div>
+
+        <div class="filter-bar" id="home-filters">
+          <button type="button" class="filter-btn active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="Blogger">Blogger</button>
+          <button type="button" class="filter-btn" data-filter="WordPress">WordPress</button>
+          <button type="button" class="filter-btn" data-filter="Custom Web">Custom Web</button>
+        </div>
+
+        <div class="grid-3" id="home-grid"></div>
+      </div>
+
+      <!-- 5. Blok Bidang / Keahlian -->
+      <div class="section reveal">
+        <h2>Bidang &amp; Kebutuhan Website</h2>
+        <p class="lead">Dirancang untuk berbagai skenario penerbit konten, katalog produk, dan bisnis jasa.</p>
+        <div class="fields-row">
+          <span class="field-pill">Blog Niche &amp; Portal Artikel</span>
+          <span class="field-pill">Review Teknologi &amp; Produk</span>
+          <span class="field-pill">Katalog Toko &amp; UMKM</span>
+          <span class="field-pill">Landing Page Jasa &amp; Portofolio</span>
+          <span class="field-pill">Company Profile &amp; Custom Web</span>
+        </div>
+      </div>
+
+      <!-- 6. Tab Rincian Layanan (Design / Branding / Development) -->
+      <div class="section reveal">
+        <h2>Rincian Layanan</h2>
+        <p class="lead">Pilih tab pilar layanan untuk melihat cakupan deliverables yang tersedia.</p>
+        <div class="tab-bar" id="home-service-tabs">
+          <button type="button" class="tab-btn active" data-tab="design">Design</button>
+          <button type="button" class="tab-btn" data-tab="branding">Branding</button>
+          <button type="button" class="tab-btn" data-tab="development">Development</button>
+        </div>
+        <div class="panel" id="home-service-panel"></div>
+      </div>
+
+      <!-- 7. Bagian Artikel / Insight & E-book -->
+      <div class="section reveal">
+        <div class="section-head">
+          <div>
+            <h2>Insights &amp; E-book</h2>
+            <p class="lead" style="margin-bottom:0;">Panduan praktis memilih platform, menyusun layout konversi, dan meluncurkan website.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" data-route="insights">Lihat Insights →</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="tag">Platform Guide</span>
+              <h3 style="margin-top:10px;">Blogger vs WordPress vs Website Custom</h3>
+              <p class="card-summary">Panduan memilih antara template Blogger siap pakai, WordPress, atau pengembangan kustom sesuai target.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Artikel</span>
+              <button type="button" class="btn btn-secondary" style="padding:7px 12px;" data-route="insights">Baca</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">UI &amp; Conversion</span>
+              <h3 style="margin-top:10px;">Struktur Halaman yang Jelas untuk Calon Pembeli</h3>
+              <p class="card-summary">Menata bagian hero, fitur inti, bukti kredibilitas, dan tombol aksi agar alur pengunjung terasa alami.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Artikel</span>
+              <button type="button" class="btn btn-secondary" style="padding:7px 12px;" data-route="insights">Baca</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">E-book</span>
+              <h3 style="margin-top:10px;">Checklist Peluncuran Template &amp; Website</h3>
+              <p class="card-summary">Daftar periksa tampilan mobile, struktur heading, kecepatan muat, dan kesiapan form kontak sebelum rilis.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">E-book Ringkas</span>
+              <button type="button" class="btn btn-secondary" style="padding:7px 12px;" data-route="contact">Minta E-book</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 8. Formulir Diskusi Proyek (Dengan Pilihan Rentang Budget) -->
+      <div class="section reveal">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Discuss Your Project</span>
+            <h2>Mulai pesan template atau diskusikan website custom.</h2>
+            <p class="lead">
+              Sampaikan kebutuhan Anda—baik untuk membeli template Blogger/WordPress maupun membuat website custom dari awal.
+            </p>
+            <div class="panel">
+              <strong style="display:block;margin-bottom:6px;color:var(--text-primary);">Alur Kerja Singkat</strong>
+              <p style="color:var(--text-muted);font-size:0.9rem;">
+                1. Pilih template atau konsultasi kebutuhan custom → 2. Penyesuaian tata letak/brand → 3. Serah terima file &amp; panduan setup.
+              </p>
+            </div>
+          </div>
+
+          <form class="panel inquiry-form" novalidate>
+            <label>
+              Nama Lengkap / Brand *
+              <input type="text" name="name" placeholder="Contoh: Raka Pratama" />
+            </label>
+            <label>
+              Email atau WhatsApp *
+              <input type="text" name="contact" placeholder="contoh: raka@domain.com atau 0812xxxx" />
+            </label>
+            <label>
+              Kebutuhan Utama
+              <select name="service">
+                <option value="Template Blogger">Template Blogger</option>
+                <option value="WordPress">WordPress</option>
+                <option value="Website Custom">Website Custom</option>
+              </select>
+            </label>
+            <label>
+              Estimasi Budget
+              <select name="budget">
+                <option value="&lt; Rp 500.000">&lt; Rp 500.000 (Template)</option>
+                <option value="Rp 500.000 – Rp 2.500.000">Rp 500.000 – Rp 2.500.000</option>
+                <option value="Rp 2.500.000 – Rp 7.500.000">Rp 2.500.000 – Rp 7.500.000</option>
+                <option value="Rp 7.500.000+">Rp 7.500.000+ (Custom)</option>
+              </select>
+            </label>
+            <label>
+              Detail Kebutuhan *
+              <textarea name="notes" rows="3" placeholder="Sebutkan nama template yang diminati atau fitur website custom yang dibutuhkan..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Kirim Permintaan</button>
+            <div class="feedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / CASE STUDIES VIEW -->
+    <section id="view-work" class="view">
+      <span class="eyebrow">Work &amp; Templates</span>
+      <h1>Katalog Template &amp; Studi Proyek</h1>
+      <p class="lead">Filter berdasarkan kategori untuk melihat template Blogger, WordPress, dan website custom.</p>
+      <div class="filter-bar" id="work-filters">
+        <button type="button" class="filter-btn active" data-filter="All">All</button>
+        <button type="button" class="filter-btn" data-filter="Blogger">Blogger</button>
+        <button type="button" class="filter-btn" data-filter="WordPress">WordPress</button>
+        <button type="button" class="filter-btn" data-filter="Custom Web">Custom Web</button>
+      </div>
+      <div class="grid-3" id="work-grid"></div>
+    </section>
+
+    <!-- SERVICES VIEW -->
+    <section id="view-services" class="view">
+      <span class="eyebrow">Services</span>
+      <h1>Design, Branding &amp; Development</h1>
+      <p class="lead">Pilih tab layanan di bawah ini untuk melihat rincian cakupan kerja.</p>
+      <div class="tab-bar" id="page-service-tabs">
+        <button type="button" class="tab-btn active" data-tab="design">Design</button>
+        <button type="button" class="tab-btn" data-tab="branding">Branding</button>
+        <button type="button" class="tab-btn" data-tab="development">Development</button>
+      </div>
+      <div class="panel" id="page-service-panel"></div>
+    </section>
+
+    <!-- INSIGHTS / EBOOK VIEW -->
+    <section id="view-insights" class="view">
+      <span class="eyebrow">Insights &amp; Ebook</span>
+      <h1>Panduan &amp; Catatan Praktis</h1>
+      <p class="lead">Ringkasan materi seputar template Blogger, WordPress, dan perancangan website custom.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="tag">Blogger</span>
+            <h3 style="margin-top:10px;">Struktur Layout &amp; Kecepatan Template Blogger</h3>
+            <p class="card-summary">Menjaga keterbacaan tipografi, kerapian kartu artikel/katalog, dan responsivitas di layar ponsel.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">Panduan</span>
+            <button type="button" class="btn btn-secondary" data-route="contact">Konsultasi</button>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag">WordPress</span>
+            <h3 style="margin-top:10px;">Menata Halaman Bisnis &amp; Katalog Produk</h3>
+            <p class="card-summary">Menampilkan informasi produk, keunggulan, dan jalur kontak agar mudah diakses calon pembeli.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">Panduan</span>
+            <button type="button" class="btn btn-secondary" data-route="contact">Konsultasi</button>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag">Custom Web</span>
+            <h3 style="margin-top:10px;">Merancang Website Custom dari Prototipe</h3>
+            <p class="card-summary">Menguji alur halaman dan tampilan sebelum masuk ke tahap pengembangan penuh.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">Panduan</span>
+            <button type="button" class="btn btn-secondary" data-route="contact">Konsultasi</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view">
+      <span class="eyebrow">About</span>
+      <h1>Tentang Studio &amp; Standar Kerja</h1>
+      <p class="lead">Fokus pada desain yang rapi, struktur yang jelas, dan kemudahan penggunaan untuk template maupun website custom.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hierarki &amp; Kejelasan Visual</h3>
+          <p class="card-summary">Setiap bagian dirancang agar informasi utama mudah dibaca dan tombol aksi menonjol.</p>
+        </div>
+        <div class="card">
+          <h3>Fleksibel Sesuai Kebutuhan</h3>
+          <p class="card-summary">Tersedia template siap pasang maupun pengembangan custom yang disesuaikan dengan alur bisnis.</p>
+        </div>
+        <div class="card">
+          <h3>Proses Transparan</h3>
+          <p class="card-summary">Cakupan pengerjaan, format serah terima, dan estimasi waktu dikomunikasikan sejak awal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="view">
+      <span class="eyebrow">Contact</span>
+      <h1>Hubungi Kami</h1>
+      <p class="lead">Kirim detail pesanan template Blogger/WordPress atau diskusikan kebutuhan website custom Anda.</p>
+      <div class="contact-grid">
+        <form class="panel inquiry-form" novalidate>
+          <label>
+            Nama Lengkap *
+            <input type="text" name="name" placeholder="Nama lengkap Anda" />
+          </label>
+          <label>
+            Email atau WhatsApp *
+            <input type="text" name="contact" placeholder="email@domain.com atau 08xxxxxxxxxx" />
+          </label>
+          <label>
+            Jenis Layanan
+            <select name="service">
+              <option value="Template Blogger">Template Blogger</option>
+              <option value="WordPress">WordPress</option>
+              <option value="Website Custom">Website Custom</option>
+            </select>
+          </label>
+          <label>
+            Estimasi Budget
+            <select name="budget">
+              <option value="&lt; Rp 500.000">&lt; Rp 500.000</option>
+              <option value="Rp 500.000 – Rp 2.500.000">Rp 500.000 – Rp 2.500.000</option>
+              <option value="Rp 2.500.000 – Rp 7.500.000">Rp 2.500.000 – Rp 7.500.000</option>
+              <option value="Rp 7.500.000+">Rp 7.500.000+</option>
+            </select>
+          </label>
+          <label>
+            Pesan / Detail Kebutuhan *
+            <textarea name="notes" rows="4" placeholder="Tuliskan nama template atau spesifikasi website custom Anda..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <div class="feedback" role="status"></div>
+        </form>
+
+        <div class="panel">
+          <h3>Informasi Serah Terima</h3>
+          <p class="card-summary" style="margin-bottom:14px;">
+            Mendukung kebutuhan blog niche, toko/katalog, landing page jasa, dan pengembangan website kustom.
+          </p>
+          <p style="font-size:0.9rem;margin-bottom:8px;"><strong>Deliverables:</strong> File template (.xml / .zip), paket web, dan panduan singkat.</p>
+          <p style="font-size:0.9rem;"><strong>Waktu Respon:</strong> Umumnya dalam 1 hari kerja.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer Multi-Kolom -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <button type="button" class="brand" data-route="home">
+            <span>FLEXYFORGE</span>
+            <span class="brand-tag">Blogger • WP • Custom</span>
+          </button>
+          <p class="footer-brand-desc">
+            Penyedia template Blogger, solusi WordPress, dan jasa pembuatan website custom dengan struktur desain modern.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Catalog</p>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-link-btn" data-route="work" data-filter="Blogger">Blogger Templates</button></li>
+            <li><button type="button" class="footer-link-btn" data-route="work" data-filter="WordPress">WordPress Themes</button></li>
+            <li><button type="button" class="footer-link-btn" data-route="work" data-filter="Custom Web">Custom Websites</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-link-btn" data-route="services">Services</button></li>
+            <li><button type="button" class="footer-link-btn" data-route="insights">Insights &amp; Ebook</button></li>
+            <li><button type="button" class="footer-link-btn" data-route="about">About</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Contact</p>
+          <ul class="footer-list">
+            <li><button type="button" class="footer-link-btn" data-route="contact">Diskusi Proyek</button></li>
+            <li><span>hello@flexyforge.example</span></li>
+            <li><span>Respon &lt; 24 jam</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FlexyForge Prototype. Semua hak cipta dilindungi.</span>
+        <span>Prototipe interaktif untuk pengujian tata letak &amp; alur klien</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DEFAULT_ACCENT = "#1e3a8a";
+
+      const artPresets = [
+        { bg: "var(--art-bg-1)", main: "var(--art-main)", sub: "var(--art-secondary)" },
+        { bg: "var(--art-bg-2)", main: "var(--art-main)", sub: "var(--art-secondary)" },
+        { bg: "var(--art-bg-3)", main: "var(--art-main)", sub: "var(--border-strong)" },
+        { bg: "var(--accent-soft)", main: "var(--art-main)", sub: "var(--art-secondary)" },
+        { bg: "var(--art-bg-1)", main: "var(--accent-hover)", sub: "var(--art-secondary)" },
+        { bg: "var(--bg-surface)", main: "var(--art-main)", sub: "var(--border-strong)" }
+      ];
+
+      const catalogItems = [
+        {
+          title: "EditorialPress — Template Blogger Berita & Review",
+          category: "Blogger",
+          summary: "Tata letak artikel dan review teknologi yang bersih, cepat, serta nyaman dibaca di mobile maupun desktop.",
+          tags: ["Blogger XML", "Responsive", "SEO Ready"],
+          price: "Rp 149.000"
+        },
+        {
+          title: "KatalogPro — Template Blogger Katalog & Produk",
+          category: "Blogger",
+          summary: "Menampilkan daftar produk, detail singkat, dan tombol pemesanan cepat untuk kebutuhan jualan.",
+          tags: ["Blogger XML", "Catalog", "Fast Load"],
+          price: "Rp 179.000"
+        },
+        {
+          title: "NichePortal — Template Blogger Konten & Edukasi",
+          category: "Blogger",
+          summary: "Struktur kartu artikel teratur, tipografi jelas, dan navigasi kategori yang mudah dijelajahi.",
+          tags: ["Blogger XML", "Clean UI", "Mobile"],
+          price: "Rp 129.000"
+        },
+        {
+          title: "AgencyWP — Tema WordPress Jasa & Portofolio",
+          category: "WordPress",
+          summary: "Halaman profil, rincian layanan, dan proyek yang mudah diperbarui dari dashboard WordPress.",
+          tags: ["WordPress", "Landing Page", "Modular"],
+          price: "Rp 299.000"
+        },
+        {
+          title: "StoreWP — WordPress Katalog & Landing Bisnis",
+          category: "WordPress",
+          summary: "Cocok untuk usaha produk maupun jasa dengan susunan section yang rapi dan ramah pengunjung.",
+          tags: ["WordPress", "Business", "Responsive"],
+          price: "Rp 349.000"
+        },
+        {
+          title: "CustomWeb — Website Kustom Sesuai Kebutuhan",
+          category: "Custom Web",
+          summary: "Perancangan tata letak, komponen antarmuka, dan pengembangan website kustom sesuai alur bisnis Anda.",
+          tags: ["Custom Design", "Tailored Flow", "Support"],
+          price: "Mulai Rp 1.500.000"
+        }
+      ];
+
+      const directoryCategories = {
+        "Trending": [
+          { label: "Blogger Templates", count: 420, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "WordPress Themes", count: 1840, targetRoute: "work", targetFilter: "WordPress" },
+          { label: "Custom Websites", count: 1126, targetRoute: "work", targetFilter: "Custom Web" },
+          { label: "Landing Page Design", count: 7052, targetRoute: "services", targetTab: "design" },
+          { label: "Catalog & E-commerce Layouts", count: 6499, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "Brand Identity & UI", count: 5986, targetRoute: "services", targetTab: "branding" },
+          { label: "Web & Custom Development", count: 3890, targetRoute: "services", targetTab: "development" }
+        ],
+        "By Category": [
+          { label: "Blogger Blog & Magazine", count: 245, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "Blogger Product Catalog", count: 175, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "WordPress Business & Agency", count: 980, targetRoute: "work", targetFilter: "WordPress" },
+          { label: "Custom Multi-Page Web", count: 640, targetRoute: "work", targetFilter: "Custom Web" }
+        ],
+        "By Technology": [
+          { label: "Blogger XML", count: 420, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "WordPress", count: 1840, targetRoute: "work", targetFilter: "WordPress" },
+          { label: "HTML / CSS / JS Custom", count: 2310, targetRoute: "work", targetFilter: "Custom Web" }
+        ],
+        "Collections": [
+          { label: "Clean Agency Layouts", count: 845, targetRoute: "work", targetFilter: "All" },
+          { label: "Fast-Loading Templates", count: 512, targetRoute: "work", targetFilter: "Blogger" },
+          { label: "Custom Client Builds", count: 318, targetRoute: "work", targetFilter: "Custom Web" }
+        ],
+        "Library": [
+          { label: "Design, Branding & Dev Scope", count: 140, targetRoute: "services", targetTab: "design" },
+          { label: "Insights & Launch Guides", count: 95, targetRoute: "insights" },
+          { label: "Custom Project Inquiry", count: 64, targetRoute: "contact" }
+        ]
+      };
+
+      const serviceTabsData = {
+        design: {
+          title: "Design — Tata Letak, UI & Alur Pengalaman Pengguna",
+          desc: "Merancang struktur halaman, tipografi, warna, dan komponen antarmuka yang bersih agar mudah dipahami dan mendorong konversi.",
+          features: [
+            "Wireframe & Struktur Halaman",
+            "Desain Landing Page & Katalog",
+            "UI Kit & Komponen Konsisten",
+            "Audit Tata Letak & Konversi",
+            "Responsif Desktop & Mobile",
+            "Ilustrasi & Aset Visual Pendukung"
+          ]
+        },
+        branding: {
+          title: "Branding — Identitas Visual & Konsistensi Merek",
+          desc: "Menyelaraskan tampilan template atau website custom dengan karakter merek agar terlihat kredibel dan seragam.",
+          features: [
+            "Palet Warna & Tipografi Merek",
+            "Penyesuaian Logo & Header Brand",
+            "Konsistensi Visual Lintas Halaman",
+            "Grafis Banner & Pratinjau",
+            "Panduan Gaya Visual Singkat",
+            "Penyesuaian Copywriting Utama"
+          ]
+        },
+        development: {
+          title: "Development — Template Blogger, WordPress & Custom Web",
+          desc: "Mewujudkan desain menjadi template siap pasang maupun website custom yang rapi dan siap digunakan.",
+          features: [
+            "Template Blogger (.xml) Siap Pakai",
+            "Setup & Kustomisasi WordPress",
+            "Pengembangan Website Custom",
+            "Integrasi Tombol Order / Formulir Kontak",
+            "Optimasi Kecepatan & Struktur SEO Dasar",
+            "Panduan Instalasi & Serah Terima"
+          ]
+        }
+      };
+
+      /* Sentralisasi Warna di :root */
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        if (clean.length !== 6) return { r: 30, g: 58, b: 138 };
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function mixHex(hex, targetHex, weight) {
+        const a = hexToRgb(hex);
+        const b = hexToRgb(targetHex);
+        const mix = (x, y) => Math.round(x + (y - x) * weight);
+        const toHex = n => n.toString(16).padStart(2, "0");
+        return "#" + toHex(mix(a.r, b.r)) + toHex(mix(a.g, b.g)) + toHex(mix(a.b, b.b));
+      }
+
+      function applyAccentColor(hexColor) {
+        if (!/^#[0-9a-fA-F]{6}$/.test(hexColor)) return;
+        const root = document.documentElement.style;
+        const { r, g, b } = hexToRgb(hexColor);
+        const hoverHex = mixHex(hexColor, "#000000", 0.22);
+        const softHex = mixHex(hexColor, "#ffffff", 0.92);
+        const subtleHex = mixHex(hexColor, "#ffffff", 0.82);
+        const secondaryArtHex = mixHex(hexColor, "#ffffff", 0.65);
+
+        root.setProperty("--accent-primary", hexColor);
+        root.setProperty("--accent-hover", hoverHex);
+        root.setProperty("--accent-soft", softHex);
+        root.setProperty("--accent-subtle", subtleHex);
+        root.setProperty("--art-secondary", secondaryArtHex);
+        root.setProperty("--accent-ring", `rgba(${r}, ${g}, ${b}, 0.35)`);
+
+        const hexLabel = document.getElementById("active-hex");
+        const picker = document.getElementById("custom-accent-picker");
+        if (hexLabel) hexLabel.textContent = hexColor.toLowerCase();
+        if (picker) picker.value = hexColor.toLowerCase();
+      }
+
+      document.querySelectorAll(".swatch-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyAccentColor(btn.dataset.accent));
+      });
+
+      const pickerInput = document.getElementById("custom-accent-picker");
+      if (pickerInput) {
+        pickerInput.addEventListener("input", e => applyAccentColor(e.target.value));
+      }
+
+      const resetAccentBtn = document.getElementById("reset-accent-btn");
+      if (resetAccentBtn) {
+        resetAccentBtn.addEventListener("click", () => applyAccentColor(DEFAULT_ACCENT));
+      }
+
+      /* Ilustrasi SVG Terikat Variabel :root */
+      function buildCardArt(idx, title) {
+        const p = artPresets[idx % artPresets.length];
+        /* Ganti <svg> dengan <img src="alamat-gambar.jpg" alt="..."> jika ingin memakai gambar asli */
+        return `
+          <svg viewBox="0 0 360 156" role="img" aria-label="Pratinjau ${title}">
+            <rect width="360" height="156" fill="${p.bg}" />
+            <rect x="18" y="18" width="212" height="120" rx="10" fill="var(--bg-card)" />
+            <rect x="32" y="32" width="84" height="9" rx="4.5" fill="${p.main}" />
+            <rect x="32" y="49" width="160" height="10" rx="5" fill="var(--text-primary)" />
+            <rect x="32" y="66" width="132" height="8" rx="4" fill="var(--border-strong)" />
+            <rect x="32" y="86" width="76" height="14" rx="6" fill="${p.sub}" />
+            <rect x="32" y="109" width="82" height="16" rx="6" fill="${p.main}" />
+            <rect x="244" y="18" width="98" height="120" rx="10" fill="var(--bg-card)" />
+            <circle cx="293" cy="58" r="22" fill="${p.sub}" />
+            <rect x="258" y="92" width="70" height="8" rx="4" fill="var(--border-strong)" />
+            <rect x="258" y="108" width="50" height="8" rx="4" fill="var(--border-line)" />
+          </svg>
+        `;
+      }
+
+      /* Render Katalog & Filter */
+      function renderCatalogGrid(gridId, filterValue) {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+
+        const filtered = filterValue === "All"
+          ? catalogItems
+          : catalogItems.filter(item => item.category === filterValue);
+
+        grid.innerHTML = filtered.map((item, idx) => `
+          <article class="card">
+            <div>
+              <div class="card-thumb">${buildCardArt(idx, item.title)}</div>
+              <h3 style="margin-top:12px;">${item.title}</h3>
+              <p class="card-summary">${item.summary}</p>
+              <div class="tags">
+                ${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="price">${item.price}</span>
+              <button type="button" class="btn btn-secondary" style="padding:7px 13px;" data-route="contact" data-preset="${encodeURIComponent(item.title)}">
+                Pilih
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        wireRouteTriggers(grid);
+        scanReveals();
+      }
+
+      function setFilterActiveState(barId, filterValue) {
+        const bar = document.getElementById(barId);
+        if (!bar) return;
+        bar.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.filter === filterValue);
+        });
+      }
+
+      function wireFilterBar(barId, targetGridId) {
+        const bar = document.getElementById(barId);
+        if (!bar) return;
+        bar.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.filter;
+            setFilterActiveState(barId, val);
+            renderCatalogGrid(targetGridId, val);
+          });
+        });
+      }
+
+      /* Navigasi Halaman */
+      function switchView(routeName) {
+        const target = document.getElementById("view-" + routeName);
+        if (!target) return;
+
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        target.classList.add("active");
+
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.route === routeName);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        scanReveals();
+      }
+
+      function wireRouteTriggers(root = document) {
+        root.querySelectorAll("[data-route]").forEach(el => {
+          if (el.dataset.routeBound === "1") return;
+          el.dataset.routeBound = "1";
+
+          el.addEventListener("click", event => {
+            event.preventDefault();
+            const route = el.dataset.route;
+            const filter = el.dataset.filter;
+            const tab = el.dataset.tab;
+            const preset = el.dataset.preset;
+
+            if (filter) {
+              setFilterActiveState("home-filters", filter);
+              setFilterActiveState("work-filters", filter);
+              renderCatalogGrid("home-grid", filter);
+              renderCatalogGrid("work-grid", filter);
+            }
+
+            if (tab) {
+              activateServiceTab(tab);
+            }
+
+            switchView(route);
+            closeDirectoryOverlay();
+
+            if (preset && route === "contact") {
+              const decoded = decodeURIComponent(preset);
+              const contactView = document.getElementById("view-contact");
+              const textarea = contactView ? contactView.querySelector('textarea[name="notes"]') : null;
+              if (textarea) {
+                textarea.value = "Saya tertarik dengan: " + decoded;
+                textarea.focus();
+              }
+            }
+          });
+        });
+      }
+
+      /* Directory Mega Search Overlay */
+      const dirTriggerBtn = document.getElementById("dir-trigger-btn");
+      const dirOverlay = document.getElementById("dir-overlay");
+      const dirCloseBtn = document.getElementById("dir-close-btn");
+      const dirSearchInput = document.getElementById("dir-search-input");
+      const dirResultsList = document.getElementById("dir-results-list");
+      const dirCatButtons = document.querySelectorAll(".dir-cat-btn");
+
+      let activeDirCategory = "Trending";
+
+      function openDirectoryOverlay() {
+        dirOverlay.classList.add("open");
+        dirTriggerBtn.setAttribute("aria-expanded", "true");
+        renderDirectoryRows();
+        setTimeout(() => dirSearchInput.focus(), 40);
+      }
+
+      function closeDirectoryOverlay() {
+        dirOverlay.classList.remove("open");
+        dirTriggerBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function queryDirectoryRows() {
+        const q = dirSearchInput.value.trim().toLowerCase();
+        if (!q) {
+          return (directoryCategories[activeDirCategory] || []).map(entry => ({
+            ...entry,
+            catName: activeDirCategory
+          }));
+        }
+
+        const matches = [];
+        Object.keys(directoryCategories).forEach(catName => {
+          directoryCategories[catName].forEach(entry => {
+            if (entry.label.toLowerCase().includes(q) || catName.toLowerCase().includes(q)) {
+              matches.push({ ...entry, catName });
+            }
+          });
+        });
+        return matches;
+      }
+
+      function renderDirectoryRows() {
+        const rows = queryDirectoryRows();
+        if (!rows.length) {
+          dirResultsList.innerHTML = `<li class="dir-empty">Tidak ada hasil untuk "${dirSearchInput.value}".</li>`;
+          return;
+        }
+
+        dirResultsList.innerHTML = rows.map((row, idx) => `
+          <li>
+            <button type="button" class="dir-row-btn" data-dir-idx="${idx}">
+              <span>${row.label}</span>
+              <span class="dir-row-meta">
+                ${dirSearchInput.value.trim() ? `<span class="dir-row-sub">${row.catName}</span>` : ""}
+                <span class="dir-row-count">${row.count}</span>
+              </span>
+            </button>
+          </li>
+        `).join("");
+
+        dirResultsList.querySelectorAll(".dir-row-btn").forEach((btn, idx) => {
+          const chosen = rows[idx];
+          btn.addEventListener("click", () => {
+            if (chosen.targetFilter) {
+              setFilterActiveState("home-filters", chosen.targetFilter);
+              setFilterActiveState("work-filters", chosen.targetFilter);
+              renderCatalogGrid("home-grid", chosen.targetFilter);
+              renderCatalogGrid("work-grid", chosen.targetFilter);
+            }
+            if (chosen.targetTab) {
+              activateServiceTab(chosen.targetTab);
+            }
+            if (chosen.targetRoute) {
+              switchView(chosen.targetRoute);
+            }
+            closeDirectoryOverlay();
+          });
+        });
+      }
+
+      dirTriggerBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        if (dirOverlay.classList.contains("open")) {
+          closeDirectoryOverlay();
+        } else {
+          openDirectoryOverlay();
+        }
+      });
+
+      dirCloseBtn.addEventListener("click", closeDirectoryOverlay);
+
+      dirCatButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDirCategory = btn.dataset.dirCat;
+          dirSearchInput.value = "";
+          dirCatButtons.forEach(b => {
+            const isSel = b === btn;
+            b.classList.toggle("active", isSel);
+            b.setAttribute("aria-selected", isSel ? "true" : "false");
+          });
+          renderDirectoryRows();
+        });
+      });
+
+      dirSearchInput.addEventListener("input", renderDirectoryRows);
+
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#dir-container")) {
+          closeDirectoryOverlay();
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeDirectoryOverlay();
+        }
+      });
+
+      /* Service Tabs */
+      function renderServicePanel(tabKey, panelId) {
+        const data = serviceTabsData[tabKey] || serviceTabsData.design;
+        const panel = document.getElementById(panelId);
+        if (!panel) return;
+        panel.innerHTML = `
+          <h2>${data.title}</h2>
+          <p class="lead" style="margin-bottom:18px;">${data.desc}</p>
+          <ul class="feature-list">
+            ${data.features.map(f => `<li>${f}</li>`).join("")}
+          </ul>
+        `;
+      }
+
+      function activateServiceTab(tabKey) {
+        ["home-service-tabs", "page-service-tabs"].forEach(barId => {
+          const bar = document.getElementById(barId);
+          if (!bar) return;
+          bar.querySelectorAll(".tab-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.tab === tabKey);
+          });
+        });
+        renderServicePanel(tabKey, "home-service-panel");
+        renderServicePanel(tabKey, "page-service-panel");
+      }
+
+      function wireServiceTabBar(barId, panelId) {
+        const bar = document.getElementById(barId);
+        if (!bar) return;
+        bar.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.tab;
+            activateServiceTab(key);
+            renderServicePanel(key, panelId);
+          });
+        });
+      }
+
+      /* Formulir Kontak & Validasi */
+      document.querySelectorAll(".inquiry-form").forEach(form => {
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const box = form.querySelector(".feedback");
+          if (!box) return;
+
+          const nameVal = (form.querySelector('input[name="name"]')?.value || "").trim();
+          const contactVal = (form.querySelector('input[name="contact"]')?.value || "").trim();
+          const notesVal = (form.querySelector('textarea[name="notes"]')?.value || "").trim();
+          const serviceVal = form.querySelector('select[name="service"]')?.value || "";
+          const budgetVal = form.querySelector('select[name="budget"]')?.value || "";
+
+          if (!nameVal || !contactVal || !notesVal) {
+            box.className = "feedback err";
+            box.textContent = "Mohon lengkapi nama, kontak (email/WhatsApp), dan detail kebutuhan terlebih dahulu.";
+            return;
+          }
+
+          box.className = "feedback ok";
+          box.textContent = `Terima kasih, ${nameVal}. Permintaan untuk "${serviceVal}" dengan estimasi budget "${budgetVal}" telah tercatat pada simulasi prototipe ini tanpa me-refresh halaman.`;
+        });
+      });
+
+      /* Scroll Reveal */
+      function scanReveals() {
+        const els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(el => el.classList.add("visible"));
+          return;
+        }
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        els.forEach(el => io.observe(el));
+      }
+
+      // Inisialisasi
+      applyAccentColor(DEFAULT_ACCENT);
+      wireRouteTriggers();
+      renderCatalogGrid("home-grid", "All");
+      renderCatalogGrid("work-grid", "All");
+      wireFilterBar("home-filters", "home-grid");
+      wireFilterBar("work-filters", "work-grid");
+      renderServicePanel("design", "home-service-panel");
+      renderServicePanel("design", "page-service-panel");
+      wireServiceTabBar("home-service-tabs", "home-service-panel");
+      wireServiceTabBar("page-service-tabs", "page-service-panel");
+      renderDirectoryRows();
+      scanReveals();
+    })();
+  </script>
+</body>
+</html>
